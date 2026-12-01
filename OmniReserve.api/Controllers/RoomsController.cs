@@ -27,8 +27,8 @@ public class RoomsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CreateRoom([FromBody] CreateRoomCommand command)
     {
-        var result = await _sender.Send(command);
-        return Ok(result);
+        var roomId = await _sender.Send(command);
+        return CreatedAtAction(nameof(GetRoom), new { id = roomId }, roomId);
     }
 
     [HttpGet("{id}")]
