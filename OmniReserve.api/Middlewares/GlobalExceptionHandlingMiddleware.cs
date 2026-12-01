@@ -1,8 +1,7 @@
-using System.Net;
 using System.Text.Json;
-using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using OmniReserve.Domain.Exceptions; // Asegúrate de ajustar el namespace según la ubicación de DomainException
+using OmniReserve.Domain.Exceptions;
+using AppValidationException = OmniReserve.Application.Common.Exceptions.ValidationException;
 
 namespace OmniReserve.Api.Middlewares;
 
@@ -34,16 +33,9 @@ public class GlobalExceptionHandlingMiddleware
     {
         context.Response.ContentType = "application/problem+json";
 
-        if (exception is ValidationException validationEx)
+        if (exception is AppValidationException validationEx)
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
-
-            var errors = validationEx.Errors
-                .GroupBy(e => e.PropertyName)
-                .ToDictionary(
-                    g => g.Key,
-                    g => g.Select(e => e.ErrorMessage).ToArray()
-                );
 
             var validationProblemDetails = new ProblemDetails
             {
@@ -53,7 +45,7 @@ public class GlobalExceptionHandlingMiddleware
                 Detail = "Uno o más errores de validación ocurrieron."
             };
 
-            validationProblemDetails.Extensions.Add("errors", errors);
+            validationProblemDetails.Extensions.Add("errors", validationEx.Errors);
 
             var jsonValidation = JsonSerializer.Serialize(validationProblemDetails);
             return context.Response.WriteAsync(jsonValidation);

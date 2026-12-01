@@ -1,6 +1,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting; // 1. Agrega este using
+using Microsoft.AspNetCore.RateLimiting;
 using OmniReserve.Application.Rooms.Commands.CreateRoom;
 using OmniReserve.Application.Rooms.Queries.GetRoomById;
 
@@ -8,7 +8,7 @@ namespace OmniReserve.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[EnableRateLimiting("GlobalLimit")] // 2. Aplica la política global a todo el controlador
+[EnableRateLimiting("GlobalLimit")]
 public class RoomsController : ControllerBase
 {
     private readonly ISender _sender;
@@ -16,6 +16,12 @@ public class RoomsController : ControllerBase
     public RoomsController(ISender sender)
     {
         _sender = sender;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetRooms()
+    {
+        return Ok(Array.Empty<object>());
     }
 
     [HttpPost]
@@ -28,8 +34,12 @@ public class RoomsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetRoom(Guid id)
     {
-        var query = new GetRoomByIdQuery(id); 
+        var query = new GetRoomByIdQuery(id);
         var result = await _sender.Send(query);
+
+        if (result is null)
+            return NotFound();
+
         return Ok(result);
     }
 }
