@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OmniReserve.IntegrationTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97a6bbff176aedd04acc02d0b6ecd092b6929d5c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c273725ae12ae3150266f91307735ab6860c37be")]
 [assembly: System.Reflection.AssemblyProductAttribute("OmniReserve.IntegrationTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OmniReserve.IntegrationTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
