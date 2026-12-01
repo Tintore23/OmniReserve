@@ -451,3 +451,4 @@ C:\Users\ferti\Documents\Aplicaciones de BD\OmniReserve\OmniReserve.IntegrationT
 C:\Users\ferti\Documents\Aplicaciones de BD\OmniReserve\OmniReserve.IntegrationTests\obj\Debug\net10.0\OmniReserve.IntegrationTests.pdb
 C:\Users\ferti\Documents\Aplicaciones de BD\OmniReserve\OmniReserve.IntegrationTests\obj\Debug\net10.0\OmniReserve.IntegrationTests.genruntimeconfig.cache
 C:\Users\ferti\Documents\Aplicaciones de BD\OmniReserve\OmniReserve.IntegrationTests\obj\Debug\net10.0\ref\OmniReserve.IntegrationTests.dll
+C:\Users\ferti\Documents\Aplicaciones de BD\OmniReserve\OmniReserve.IntegrationTests\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.InMemory.dll
