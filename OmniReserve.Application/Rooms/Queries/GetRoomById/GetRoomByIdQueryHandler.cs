@@ -11,22 +11,21 @@ public class GetRoomByIdQueryHandler : IRequestHandler<GetRoomByIdQuery, RoomRes
     {
         _roomRepository = roomRepository;
     }
-    public async Task<RoomResponseDto> Handle(GetRoomByIdQuery request, CancellationToken cancellationToken)
+    public async Task<RoomResponseDto?> Handle(GetRoomByIdQuery request, CancellationToken cancellationToken)
+{
+    var room = await _roomRepository.GetByIdAsync(request.RoomId);
+
+    if (room is null)
     {
-       
-        var room = await _roomRepository.GetByIdAsync(request.RoomId);
-
-        if (room is null)
-        {
-            throw new Exception("Room not found");
-        }
-
-        return new RoomResponseDto(
-            Id: room.Id,
-            RoomNumber: room.RoomNumber,
-            Type: room.Type.ToString(),
-            Price: room.PricePerNight,
-            IsAvailable: room.IsAvailable
-        );
+        return null;
     }
+
+    return new RoomResponseDto(
+        Id: room.Id,
+        RoomNumber: room.RoomNumber,
+        Type: room.Type.ToString(),
+        Price: room.PricePerNight,
+        IsAvailable: room.IsAvailable
+    );
+}
 }
