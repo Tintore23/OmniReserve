@@ -63,4 +63,28 @@ public class RoomsControllerTests : IClassFixture<OmniReserveWebApplicationFacto
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
+
+    [Fact]
+    public async Task CreateRoom_ReturnsCreatedResponse()
+    {
+        // Arrange
+        using var client = _factory.CreateClient();
+        var validPayload = new
+        {
+            RoomNumber = "999",
+            Type = 2,
+            PricePerNight = 500m
+        };
+        using var content = new StringContent(
+            JsonSerializer.Serialize(validPayload),
+            Encoding.UTF8,
+            "application/json");
+
+        // Act
+        var response = await client.PostAsync("/api/rooms", content);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.NotNull(response.Headers.Location);
+    }
 }
