@@ -32,7 +32,8 @@ builder.Services.AddRateLimiter(options =>
         policyOptions.QueueLimit = 0;
     });
 
-    // Política Restrictiva para Login contra Fuerza Bruta (3 peticiones cada 30 segundos)
+    // Política Restrictiva para 
+    //  contra Fuerza Bruta (3 peticiones cada 30 segundos)
     options.AddFixedWindowLimiter("AuthLimit", policyOptions =>
     {
         policyOptions.PermitLimit = 3;
@@ -70,3 +71,4 @@ app.UseAuthorization();  // 2. Valida los permisos/roles del usuario autenticado
 app.MapControllers();
 
 app.Run();
+public partial class Program { }
