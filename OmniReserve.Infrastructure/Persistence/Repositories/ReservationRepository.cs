@@ -20,4 +20,24 @@ public class ReservationRepository : IReservationRepository
             .Include(r => r.Room)
             .FirstOrDefaultAsync(r => r.Id == id);
     }
+
+    public async Task<bool> IsRoomAvailableAsync(Guid roomId, DateTime start, DateTime end)
+    {
+        return !await _context.Reservations
+            .AnyAsync(r => r.RoomId == roomId && r.CheckInDate < end && r.CheckOutDate > start);
+    }
+
+    public async Task AddAsync(Reservation reservation)
+    {
+        await _context.Reservations.AddAsync(reservation);
+    }
+
+    // 👈 Método añadido para cumplir con IReservationRepository y permitir el panel de Administrador
+    public async Task<List<Reservation>> GetAllAsync()
+    {
+        return await _context.Reservations
+            .Include(r => r.User)
+            .Include(r => r.Room)
+            .ToListAsync();
+    }
 }
