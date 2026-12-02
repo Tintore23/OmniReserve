@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OmniReserve.api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3e87046abe47efcfa19d39787339477121eef9fc")]
 [assembly: System.Reflection.AssemblyProductAttribute("OmniReserve.api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OmniReserve.api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

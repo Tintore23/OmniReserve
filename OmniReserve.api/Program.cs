@@ -1,12 +1,14 @@
 using System.IO;
 using System.Reflection;
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.OpenApi;
 using OmniReserve.Application;
-using OmniReserve.Infrastructure;
 using OmniReserve.Domain.Entities;
 using OmniReserve.Domain.Exceptions;
-using Microsoft.Extensions.Caching.StackExchangeRedis;
-using Microsoft.AspNetCore.RateLimiting; // 1. Directiva using para Rate Limiting
+using OmniReserve.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,9 +17,11 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 // 2. Configuración del Caché Distribuido con Redis
+var redisConnectionString = builder.Configuration.GetConnectionString("RedisConnection");
+
 builder.Services.AddStackExchangeRedisCache(options =>
 {
-    options.Configuration = builder.Configuration.GetConnectionString("RedisConnection");
+    options.Configuration = redisConnectionString;
     options.InstanceName = "OmniReserve_";
 });
 
@@ -35,8 +39,7 @@ builder.Services.AddRateLimiter(options =>
         policyOptions.QueueLimit = 0;
     });
 
-    // Política Restrictiva para 
-    //  contra Fuerza Bruta (3 peticiones cada 30 segundos)
+    // Política Restrictiva contra Fuerza Bruta (3 peticiones cada 30 segundos)
     options.AddFixedWindowLimiter("AuthLimit", policyOptions =>
     {
         policyOptions.PermitLimit = 3;
@@ -44,6 +47,23 @@ builder.Services.AddRateLimiter(options =>
         policyOptions.QueueLimit = 0;
     });
 });
+
+// 4. Configuración de Health Checks (PostgreSQL y Redis)
+var pgConnectionString = builder.Configuration.GetConnectionString("OmniReserveDb");
+
+var healthChecksBuilder = builder.Services.AddHealthChecks()
+    .AddNpgSql(
+        pgConnectionString!,
+        name: "postgres_db",
+        tags: new[] { "db", "sql", "ready" });
+
+if (!string.IsNullOrWhiteSpace(redisConnectionString))
+{
+    healthChecksBuilder.AddRedis(
+        redisConnectionString,
+        name: "redis_cache",
+        tags: new[] { "cache", "redis", "ready" });
+}
 
 builder.Services.AddControllers();
 
@@ -71,7 +91,7 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// 4. Middlewares y tubería HTTP
+// 5. Middlewares y tubería HTTP
 app.UseMiddleware<OmniReserve.Api.Middlewares.GlobalExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
@@ -82,14 +102,20 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// 5. Habilitar el Middleware de Rate Limiter
+// 6. Habilitar el Middleware de Rate Limiter
 // Colócalo antes de la autenticación y autorización para rechazar peticiones excesivas anticipadamente
 app.UseRateLimiter();
 
 app.UseAuthentication(); // 1. Lee, inspecciona y valida el JWT Bearer
 app.UseAuthorization();  // 2. Valida los permisos/roles del usuario autenticado
 
+app.MapHealthChecks("/health", new HealthCheckOptions
+{
+    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+});
+
 app.MapControllers();
 
 app.Run();
+
 public partial class Program { }
