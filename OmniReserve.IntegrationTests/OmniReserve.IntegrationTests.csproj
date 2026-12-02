@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\OmniReserve.Api\OmniReserve.Api.csproj" />
+    <ProjectReference Include="../OmniReserve.api/OmniReserve.api.csproj" />
   </ItemGroup>
 
 </Project>
