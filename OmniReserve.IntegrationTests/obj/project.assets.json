@@ -1582,7 +1582,7 @@
           "build/net8.0/xunit.runner.visualstudio.props": {}
         }
       },
-      "OmniReserve.Api/1.0.0": {
+      "OmniReserve.api/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
@@ -1595,10 +1595,10 @@
           "Swashbuckle.AspNetCore": "10.2.3"
         },
         "compile": {
-          "bin/placeholder/OmniReserve.Api.dll": {}
+          "bin/placeholder/OmniReserve.api.dll": {}
         },
         "runtime": {
-          "bin/placeholder/OmniReserve.Api.dll": {}
+          "bin/placeholder/OmniReserve.api.dll": {}
         },
         "frameworkReferences": [
           "Microsoft.AspNetCore.App"
@@ -4058,10 +4058,10 @@
         "xunit.runner.visualstudio.nuspec"
       ]
     },
-    "OmniReserve.Api/1.0.0": {
+    "OmniReserve.api/1.0.0": {
       "type": "project",
-      "path": "../OmniReserve.Api/OmniReserve.Api.csproj",
-      "msbuildProject": "../OmniReserve.Api/OmniReserve.Api.csproj"
+      "path": "../OmniReserve.api/OmniReserve.api.csproj",
+      "msbuildProject": "../OmniReserve.api/OmniReserve.api.csproj"
     },
     "OmniReserve.Application/1.0.0": {
       "type": "project",
@@ -4084,7 +4084,7 @@
       "Microsoft.AspNetCore.Mvc.Testing >= 10.*",
       "Microsoft.EntityFrameworkCore.InMemory >= 10.*",
       "Microsoft.NET.Test.Sdk >= 17.14.1",
-      "OmniReserve.Api >= 1.0.0",
+      "OmniReserve.api >= 1.0.0",
       "coverlet.collector >= 6.0.4",
       "xunit >= 2.9.3",
       "xunit.runner.visualstudio >= 3.1.4"
@@ -4124,8 +4124,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\ferti\\Documents\\Aplicaciones de BD\\OmniReserve\\OmniReserve.Api\\OmniReserve.Api.csproj": {
-              "projectPath": "C:\\Users\\ferti\\Documents\\Aplicaciones de BD\\OmniReserve\\OmniReserve.Api\\OmniReserve.Api.csproj"
+            "C:\\Users\\ferti\\Documents\\Aplicaciones de BD\\OmniReserve\\OmniReserve.api\\OmniReserve.api.csproj": {
+              "projectPath": "C:\\Users\\ferti\\Documents\\Aplicaciones de BD\\OmniReserve\\OmniReserve.api\\OmniReserve.api.csproj"
             }
           }
         }
